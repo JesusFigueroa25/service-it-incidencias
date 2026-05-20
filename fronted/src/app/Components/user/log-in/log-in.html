@@ -1,0 +1,72 @@
+<!-- NAVBAR -->
+<header class="navbar">
+      <button class="btnLP" mat-flat-button (click)="irALandingPage()" routerLink="/"> 
+        <mat-icon>keyboard_arrow_left</mat-icon>
+        Regresar
+    </button>
+  <div class="navbar__brand">
+    <div class="navbar__logo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="white" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+    <span class="navbar__name">Portal TI</span>
+  </div>
+  <div class="navbar__support">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path
+        d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.22 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+    </svg>
+    Soporte Técnico: +1 800 123 456
+  </div>
+</header>
+
+<!-- MAIN BACKGROUND -->
+<div class="page-wrapper">
+
+  <!-- LOGIN CARD -->
+  <div class="login-card">
+
+    <div class="login-card__header">
+      <h1 class="login-card__title">Bienvenido</h1>
+      <p class="login-card__subtitle">Sistema de Gestión de Incidencias TI</p>
+    </div>
+
+    <div class="login-card__body" [formGroup]="logeoForm">
+      <div class="form-group">
+        <label class="form-label" for="username">Nombre de Usuario</label>
+        <div class="input-wrapper">
+          <span class="input-icon">
+          </span>
+          <input class="form-input" id="username" type="text" placeholder="jesus" formControlName="userName" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="input-wrapper">
+          <span class="input-icon">
+          </span>
+          <input class="form-input" id="password" [type]="muestraPassword ? 'text' : 'password'" placeholder="••••••••"
+            formControlName="password" />
+        </div>
+      </div>
+
+      <button class="btn-primary" type="button" (click)="logearUsuario()" [disabled]="logeoForm.invalid">
+        Ingresar
+      </button>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <span class="footer__copy">© 2024 Corporación IT. Todos los derechos reservados.</span>
+  <nav class="footer__links">
+    <a href="#">Términos de Servicio</a>
+    <a href="#">Política de Privacidad</a>
+    <a href="#">Estado del Sistema</a>
+  </nav>
+</footer>

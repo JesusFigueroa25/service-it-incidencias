@@ -1,0 +1,101 @@
+.dashboard-container {
+  padding: 10px;
+}
+
+.dashboard-header h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 5px;
+}
+
+.dashboard-header p {
+  color: #64748b;
+  margin-bottom: 30px;
+}
+
+/* Grid de Tarjetas */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: row !important;
+  align-items: center;
+  padding: 20px;
+  border-radius: 16px !important;
+  border: none !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03) !important;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+}
+
+.stat-icon mat-icon { color: white; }
+.blue { background-color: #2b45cc; }
+.green { background-color: #22c55e; }
+.orange { background-color: #f59e0b; }
+.purple { background-color: #8b5cf6; }
+
+.stat-label { color: #64748b; font-size: 14px; margin: 0; }
+.stat-value { font-size: 24px; font-weight: 700; color: #1e293b; margin: 5px 0; }
+.stat-trend { font-size: 12px; font-weight: 500; }
+.positive { color: #22c55e; }
+.negative { color: #ef4444; }
+
+/* Contenido Principal */
+.main-content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.chart-card, .activity-card {
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03) !important;
+  border: none !important;
+  padding: 15px;
+}
+
+.chart-placeholder {
+  height: 300px;
+  background: linear-gradient(to bottom, #f8fafc, #ffffff);
+  border-radius: 12px;
+  margin-top: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Simulación de línea de gráfico */
+.fake-chart-line {
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 30" xmlns="http://www.w3.org/2000/svg"><path d="M0 25 Q 10 5, 20 15 T 40 10 T 60 20 T 80 5 T 100 15" fill="none" stroke="%232b45cc" stroke-width="1"/></svg>');
+    background-repeat: no-repeat;
+    background-size: cover;
+    opacity: 0.6;
+}
+
+.view-all-btn {
+  width: 100%;
+  margin-top: 20px;
+  border-radius: 10px !important;
+}
+
+.icon-bg-blue { color: #2b45cc; background: #e0e7ff; border-radius: 50%; padding: 5px; }
+.icon-bg-green { color: #22c55e; background: #dcfce7; border-radius: 50%; padding: 5px; }
+
+@media (max-width: 992px) {
+  .main-content-grid { grid-template-columns: 1fr; }
+}

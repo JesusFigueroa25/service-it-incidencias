@@ -1,0 +1,84 @@
+<h4>Detalle de Incidencia</h4>
+
+<form [formGroup]="detalleForm" *ngIf="!noExiste">
+
+    <div class="form-row">
+        <mat-form-field appearance="outline">
+            <mat-label>ID</mat-label>
+            <input matInput formControlName="id" readonly>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Título</mat-label>
+            <input matInput formControlName="titulo">
+        </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Descripción</mat-label>
+        <textarea matInput formControlName="description" rows="3"></textarea>
+    </mat-form-field>
+
+    <div class="form-row">
+        <mat-form-field appearance="outline">
+            <mat-label>Empleado</mat-label>
+            <mat-select formControlName="employee">
+                <mat-option *ngFor="let emp of empleados" [value]="emp.id">
+                    {{emp.name}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Técnico</mat-label>
+            <mat-select formControlName="technical">
+                <mat-option *ngFor="let tec of tecnicos" [value]="tec.id">
+                    {{tec.name}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+    </div>
+
+    <div class="form-row">
+        <mat-form-field appearance="outline">
+            <mat-label>Estado</mat-label>
+            <mat-select formControlName="status">
+                <mat-option *ngFor="let est of estados" [value]="est.id">
+                    {{est.name}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Categoría</mat-label>
+            <mat-select formControlName="category">
+                <mat-option *ngFor="let cat of categorias" [value]="cat.id">
+                    {{cat.name}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+    </div>
+
+    <div class="form-row">
+        <mat-form-field appearance="outline">
+            <mat-label>Fecha Creación</mat-label>
+            <input matInput [matDatepicker]="pickerC" formControlName="creationDate">
+            <mat-datepicker-toggle matSuffix [for]="pickerC"></mat-datepicker-toggle>
+            <mat-datepicker #pickerC></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Fecha Actualización</mat-label>
+            <input matInput [matDatepicker]="pickerU" formControlName="updateDate">
+            <mat-datepicker-toggle matSuffix [for]="pickerU"></mat-datepicker-toggle>
+            <mat-datepicker #pickerU></mat-datepicker>
+        </mat-form-field>
+    </div>
+
+    <div class="botones">
+        <button mat-stroked-button color="warn" (click)="cancelar()">Cancelar</button>
+        <button mat-flat-button color="primary" (click)="registra()" [disabled]="detalleForm.invalid">
+            Grabar Incidencia
+        </button>
+    </div>
+</form>

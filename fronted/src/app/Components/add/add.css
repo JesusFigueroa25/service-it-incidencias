@@ -1,0 +1,35 @@
+/* Contenedor principal del diálogo */
+.dialogo {
+    background-color: #ffffff; /* Fondo blanco puro */
+    border-radius: 20px;       /* Bordes redondeados más sutiles y modernos */
+    border: none;              /* Eliminamos el borde blanco grueso */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1); /* Sombra suave para profundidad */
+    padding: 10px;
+    overflow: hidden;
+}
+
+/* Ajuste del contenido del diálogo */
+mat-dialog-content {
+    max-height: 90vh; /* Se adapta mejor a diferentes pantallas */
+    padding: 20px !important;
+    background-color: transparent;
+    /* Eliminamos el scrollbar feo si no es necesario */
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+/* Personalización del scrollbar para navegadores Webkit (Chrome/Edge) */
+mat-dialog-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+mat-dialog-content::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+/* Forzar que el fondo del componente interno no herede colores oscuros */
+:host ::ng-deep .mat-mdc-dialog-container .mdc-dialog__surface {
+    background-color: #ffffff !important;
+    border-radius: 20px !important;
+}

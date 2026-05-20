@@ -1,0 +1,81 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <h1>Resumen del Sistema</h1>
+    <p>Datos actualizados en tiempo real del panel de control.</p>
+  </header>
+
+  <div class="stats-grid">
+    <mat-card class="stat-card">
+      <div class="stat-icon blue"><mat-icon>assignment</mat-icon></div>
+      <div class="stat-content">
+        <p class="stat-label">Total Incidencias</p>
+        <h2 class="stat-value">{{ totalIncidencias }}</h2>
+        <span class="stat-trend positive">Registradas en total</span>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <div class="stat-icon green"><mat-icon>engineering</mat-icon></div>
+      <div class="stat-content">
+        <p class="stat-label">Técnicos Activos</p>
+        <h2 class="stat-value">{{ totalTecnicos }}</h2>
+        <span class="stat-trend positive">Equipo de soporte</span>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <div class="stat-icon orange"><mat-icon>pending_actions</mat-icon></div>
+      <div class="stat-content">
+        <p class="stat-label">Pendientes / Abiertas</p>
+        <h2 class="stat-value">{{ incidenciasPendientes }}</h2>
+        <span class="stat-trend negative">Requieren atención</span>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <div class="stat-icon purple"><mat-icon>people</mat-icon></div>
+      <div class="stat-content">
+        <p class="stat-label">Usuarios / Empleados</p>
+        <h2 class="stat-value">{{ totalEmpleados }}</h2>
+        <span class="stat-trend positive">Personal registrado</span>
+      </div>
+    </mat-card>
+  </div>
+
+  <div class="main-content-grid">
+    <mat-card class="chart-card">
+      <mat-card-header>
+        <mat-card-title>Rendimiento Mensual</mat-card-title>
+        <mat-card-subtitle>Visualización de carga de trabajo</mat-card-subtitle>
+      </mat-card-header>
+      <div class="chart-placeholder">
+        <div class="fake-chart-line"></div>
+      </div>
+    </mat-card>
+
+    <mat-card class="activity-card">
+      <mat-card-header>
+        <mat-card-title>Últimas Incidencias</mat-card-title>
+      </mat-card-header>
+      <mat-list>
+        <ng-container *ngFor="let inc of ultimasIncidencias; let last = last">
+          <mat-list-item>
+            <mat-icon matListItemIcon class="icon-bg-blue">report_problem</mat-icon>
+            <div matListItemTitle>{{ inc.titulo }}</div>
+            <div matListItemLine>
+                Por: {{ inc.employee.name }} | Asignado a: {{ inc.technical.name }}
+            </div>
+          </mat-list-item>
+          <mat-divider *ngIf="!last"></mat-divider>
+        </ng-container>
+        
+        <div *ngIf="ultimasIncidencias.length === 0" class="no-data">
+            No hay actividad reciente.
+        </div>
+      </mat-list>
+      <button mat-stroked-button color="primary" class="view-all-btn" routerLink="/lista-incidencias">
+          Gestionar Incidencias
+      </button>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,176 @@
+/* Contenedor principal de la tabla */
+.mat-elevation-z8 {
+    background: #ffffff;
+    border-radius: 1.2rem !important; /* Bordes muy redondeados como la imagen */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03) !important; /* Sombra muy suave */
+    overflow: hidden;
+    padding: 1.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Título de la sección */
+h4 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1a237e; /* Azul oscuro profundo */
+    margin-bottom: 0.5rem;
+    background: none; /* Quitamos el gradiente */
+    color: #1e293b;
+    text-shadow: none;
+}
+
+/* Barra de búsqueda y botón agregar */
+.buscar-filtrar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent; /* Quitamos el fondo azul */
+    box-shadow: none;
+    padding: 0 0 20px 0;
+}
+
+/* Campo de búsqueda estilo "píldora" */
+.mat-mdc-form-field {
+    max-width: 400px;
+    background: #ffffff;
+    border-radius: 10px;
+}
+
+/* Botón Agregar (Azul vibrante) */
+.agregar {
+    background: #2b45cc !important; /* Azul de la imagen */
+    color: white !important;
+    border-radius: 10px !important;
+    padding: 0 20px !important;
+    height: 45px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(43, 69, 204, 0.3) !important;
+    transition: all 0.3s ease;
+}
+
+.agregar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(43, 69, 204, 0.4) !important;
+}
+
+/* Estilos de la Tabla */
+table {
+    width: 100%;
+    background: transparent;
+}
+
+/* Cabecera de la tabla */
+th.mat-mdc-header-cell {
+    color: #94a3b8 !important; /* Gris claro para encabezados */
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: transparent !important; /* Fondo blanco */
+    border-bottom: 1px solid #f1f5f9;
+}
+
+/* Celdas de la tabla */
+td.mat-mdc-cell {
+    color: #475569;
+    font-size: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid #f8fafc;
+}
+
+/* Primera columna (ID) */
+td.mat-column-id {
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+/* Fila hover */
+tr.mat-mdc-row:hover {
+    background-color: #f8fafc !important;
+}
+
+/* Iconos de acciones */
+mat-icon {
+    background: none;
+    -webkit-background-clip: initial;
+    color: #64748b !important; /* Gris suave */
+    transition: all 0.2s;
+}
+
+.i-edit:hover {
+    color: #2b45cc !important; /* Azul al pasar el mouse */
+    background: none;
+    transform: scale(1.1);
+    box-shadow: none;
+}
+
+.i-delete:hover {
+    color: #ef4444 !important; /* Rojo al eliminar */
+    background: none;
+    transform: scale(1.1);
+    box-shadow: none;
+}
+
+/* Paginador */
+mat-paginator {
+    background: transparent !important;
+    color: #64748b !important;
+    font-weight: 500;
+    margin-top: 10px;
+}
+
+/* Eliminar bordes de celdas que no son de la imagen */
+th, td {
+    border: none !important;
+}
+
+/* Cabeceras: Añadimos espacio lateral */
+th.mat-mdc-header-cell {
+    padding: 0 15px !important; /* Espacio a los lados */
+    white-space: nowrap; /* Evita que el título de la columna se rompa */
+}
+
+/* Celdas: Añadimos espacio lateral y alineación superior */
+td.mat-mdc-cell {
+    padding: 15px !important; /* Más respiro entre datos */
+    vertical-align: middle;
+}
+
+/* Controlar la columna de Descripción para que no empuje todo */
+.mat-column-description {
+    max-width: 250px; /* Limita el ancho */
+    white-space: normal; /* Permite que el texto baje a la siguiente línea */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 25px !important;
+}
+
+/* Este es el contenedor que ya tienes en el HTML con la clase "tabla" */
+.tabla {
+    width: 100%;
+    overflow-x: auto; /* Esto activa el slider horizontal cuando sea necesario */
+    display: block;   /* Asegura que el scroll funcione correctamente */
+    white-space: nowrap; /* Evita que el contenido se amontone hacia abajo */
+    border-radius: 0 0 1.2rem 1.2rem;
+}
+
+/* Forzar un ancho mínimo a la tabla para que no se compriman las columnas */
+table {
+    min-width: 1200px; /* Ajusta este valor según cuántas columnas tengas */
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Estilizar la barra de desplazamiento (Slider) para que se vea moderna */
+.tabla::-webkit-scrollbar {
+    height: 8px; /* Grosor del slider horizontal */
+}
+
+.tabla::-webkit-scrollbar-thumb {
+    background: #cbd5e1; /* Color del slider */
+    border-radius: 10px;
+}
+
+.tabla::-webkit-scrollbar-track {
+    background: #f1f5f9; /* Color del fondo del slider */
+}

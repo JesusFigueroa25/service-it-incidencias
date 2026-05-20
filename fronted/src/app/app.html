@@ -1,0 +1,22 @@
+<app-sidenav 
+    *ngIf="guia() == 'logeado'" 
+    (usuarioDeslogeado)="habilitarLogearse()" 
+    (onToggleSideNav)="onToggleSideNav($event)">
+</app-sidenav>
+
+<app-body 
+    *ngIf="guia() == 'logeado'"
+    [collapsed]="isSideNavCollapsed()"
+    [screenWidth]="screenWidth()"
+></app-body>
+
+<app-log-in 
+    *ngIf="guia() == 'logearse'"
+    (usuarioLogeado)="habilitarContenido()"
+    (landingPage)="habilitarLandingPage()">
+</app-log-in>
+
+<app-landing-page 
+    *ngIf="guia() == 'landing-page'"
+    (logearse)="habilitarLogearse()">
+</app-landing-page>

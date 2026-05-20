@@ -1,0 +1,118 @@
+.sidenav {
+  background: #ffffff; /* Fondo blanco limpio como la imagen */
+  transition: all 0.5s ease;
+  position: fixed;
+  z-index: 5; /* Asegurar que esté sobre el contenido */
+  top: 0;
+  width: 5rem;
+  height: 100vh;
+  box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.05); /* Sombra muy suave */
+  overflow-x: hidden;
+
+  .logo-container {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem 1rem; /* Espaciado más elegante */
+    width: 100%;
+    background: #ffffff;
+
+    .logo {
+      background: #2b45cc; /* Azul vibrante de la imagen */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.8rem;
+      height: 2.8rem;
+      min-width: 2.8rem;
+      border-radius: 0.8rem; /* Bordes más redondeados */
+      border: none;
+      cursor: pointer;
+      color: #ffffff;
+      font-size: 18px;
+      box-shadow: 0 4px 10px rgba(43, 69, 204, 0.3); /* Sombra de color */
+    }
+
+    .logo-text {
+      margin-left: 1rem;
+      font-size: 18px;
+      font-weight: 800;
+      color: #1a237e; /* Azul oscuro para el texto */
+      letter-spacing: -0.5px;
+      white-space: nowrap;
+    }
+
+    .btn-close {
+      margin-left: auto;
+      cursor: pointer;
+      color: #64748b;
+      background: none;
+      border: none;
+    }
+  }
+}
+
+.sidenav-collapsed {
+  width: 16rem;
+}
+
+.sidenav-nav {
+  list-style: none;
+  padding: 1rem;
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 6rem);
+
+  .sidenav-nav-item {
+    width: 100%;
+    margin-bottom: 0.5rem;
+
+    .sidenav-nav-link {
+      display: flex;
+      align-items: center;
+      height: 3.2rem;
+      color: #64748b; /* Gris azulado para items inactivos */
+      text-decoration: none;
+      border-radius: 0.75rem;
+      transition: all 0.2s ease;
+      padding: 0 0.8rem;
+
+      .sidenav-link-icon {
+        font-size: 20px;
+        min-width: 1.5rem;
+        margin-right: 0.5rem;
+        text-align: center;
+      }
+
+      .sidenav-link-text {
+        font-weight: 500;
+        font-size: 15px;
+      }
+    }
+
+    /* Efecto Hover */
+    &:hover:not(.active) {
+      .sidenav-nav-link {
+        background-color: #f8fafc; /* Fondo gris muy tenue */
+        color: #2b45cc;
+      }
+    }
+  }
+}
+
+/* ITEM ACTIVO - Estilo de la imagen */
+.active {
+  background: #2b45cc !important; /* Fondo azul fuerte */
+  box-shadow: 0 4px 12px rgba(43, 69, 204, 0.2);
+  
+  .sidenav-link-icon,
+  .sidenav-link-text {
+    color: #ffffff !important; /* Texto blanco en el activo */
+  }
+}
+
+/* Ocultar scrollbar */
+.sidenav::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}

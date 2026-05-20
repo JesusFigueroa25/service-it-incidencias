@@ -1,0 +1,44 @@
+.body {
+    width: calc(100% - 5rem);
+    min-height: 100vh; /* Cambiado a min-height para permitir scroll natural */
+    margin-left: 5rem;
+    z-index: 0;
+    position: relative;
+    transition: all .5s ease;
+    
+    /* Fondo gris muy claro y limpio como en la imagen de referencia */
+    background-color: #f6f6f8; 
+    
+    /* Aumentamos el padding para que el contenido no pegue a los bordes */
+    padding: 2rem 2.5rem; 
+    overflow: auto;
+}
+
+/* Ajuste cuando el sidenav está expandido */
+.body-trimmed {
+    width: calc(100% - 16rem);
+    margin-left: 16rem;
+}
+
+/* Ajuste para pantallas medianas */
+.body-md-screen {
+    width: calc(100% - 5rem);
+    margin-left: 5rem;
+}
+
+/* ELIMINAMOS EL PSEUDO-ELEMENTO ::BEFORE */
+/* Se comenta o borra para quitar la imagen de fondo vieja */
+.body::before {
+    display: none; 
+}
+
+/* Estilo adicional para que el contenido dentro de router-outlet 
+   se vea como tarjetas blancas (opcional, pero recomendado) */
+:host ::ng-deep .container-fluid, 
+:host ::ng-deep .card-container {
+    background: #8bddb7;
+    border-radius: 1rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    padding: 1.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}

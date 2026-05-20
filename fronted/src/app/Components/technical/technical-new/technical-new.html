@@ -1,0 +1,33 @@
+<h4>Tecnico</h4>
+<span *ngIf="noExiste">Tecnico con el codigo {{idTechnical}} no existe </span>
+
+
+<form [formGroup]="detalleForm" *ngIf="!noExiste">
+    <mat-form-field appearance="fill">
+        <mat-label>Id del Tecnico</mat-label>
+        <input matInput formControlName="id" readonly="true">
+    </mat-form-field>
+    <br>
+    <mat-form-field appearance="fill">
+        <mat-label> Nombre </mat-label>
+        <input matInput formControlName="name">
+        <span style="color: red;"
+            *ngIf="detalleForm.get('name')?.hasError('minlength') && detalleForm.get('name')?.touched">mínimo 3
+            letras</span>
+    </mat-form-field>
+    <br>
+    <mat-form-field appearance="fill">
+        <mat-label> Especialidad </mat-label>
+        <textarea matInput formControlName="especiality"></textarea>
+        <span style="color: red;"
+            *ngIf="detalleForm.get('especiality')?.hasError('minlength') && detalleForm.get('especiality')?.touched">mínimo
+            1 letra</span>
+    </mat-form-field>
+    <br>
+</form>
+
+<br>
+<button *ngIf="!noExiste" mat-flat-button color="primary" (click)="registra()"
+    [disabled]="detalleForm.invalid">Grabar</button>
+<span *ngIf="!noExiste"> | </span>
+<button mat-flat-button color="accent" routerLink="/lista-niveles" (click)="cancelar()">Cancelar</button>

@@ -1,0 +1,192 @@
+<header class="header">
+    <div class="container header-container">
+        <a href="#inicio" class="logo-container">
+            <div class="logo-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <span class="logo-text">IT Incident System</span>
+        </a>
+
+        <nav class="nav">
+            <a href="#inicio">Inicio</a>
+            <a href="#funcionalidades">Funcionalidades</a>
+            <a href="#acerca">Acerca de</a>
+        </nav>
+
+        <div class="header-actions">
+
+
+            <a (click)="irALogear()" routerLink="login" class="link_iniciar_sesion">
+                Iniciar Sesión
+            </a>
+
+            <button class="btn btn-primary" routerLink="login" (click)="irALogear()">
+                Acceder al Portal
+            </button>
+
+        </div>
+    </div>
+</header>
+
+<main class="landing-page">
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="hero-badge">Nueva Versión 4.0 disponible</span>
+
+                <h1 class="hero-title">
+                    Gestión <br>
+                    Eficiente de <br>
+                    <span>Incidencias TI</span>
+                </h1>
+
+                <p class="hero-description">
+                    Simplifique sus flujos de trabajo de soporte técnico con nuestra
+                    plataforma centralizada de nivel empresarial diseñada para la agilidad.
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" routerLink="/login" (click)="irALogear()">
+                        Acceder al Portal
+                    </button>
+                    <button class="btn btn-secondary">
+                        Ver Demo
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="hero-image-card">
+                    <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1200&q=80"
+                        alt="Vista previa del sistema de incidencias TI">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="funcionalidades">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">CARACTERÍSTICAS PRINCIPALES</span>
+                <h2>Optimice su Soporte TI de extremo a extremo</h2>
+                <p>
+                    Herramientas robustas diseñadas para equipos de TI modernos que buscan
+                    eficiencia, claridad y una reducción en los tiempos de respuesta.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <article class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-diagram-project"></i>
+                    </div>
+                    <h3>Gestión Centralizada</h3>
+                    <p>
+                        Todas sus incidencias en un solo lugar con una administración clara,
+                        estructurada y fácil de operar.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3>Seguimiento Real-Time</h3>
+                    <p>
+                        Monitoree el estado de los tickets y mantenga visibilidad del proceso
+                        operativo en todo momento.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+                    <h3>CRUD Simplificado</h3>
+                    <p>
+                        Administre incidencias, técnicos, estados y categorías mediante una
+                        interfaz intuitiva orientada a la productividad.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="acerca">
+        <div class="container about-container">
+            <div class="about-text">
+                <span class="section-badge">ACERCA DE LA PLATAFORMA</span>
+                <h2>Una solución moderna para equipos de soporte TI</h2>
+                <p>
+                    IT Incident System fue diseñado para centralizar la gestión de
+                    incidencias y facilitar el trabajo diario de los equipos técnicos.
+                </p>
+                <p>
+                    La plataforma permite registrar, visualizar, actualizar y dar
+                    seguimiento a incidencias de manera simple, ordenada y eficiente.
+                </p>
+            </div>
+
+            <div class="about-info-card">
+                <div class="info-item">
+                    <h3>Enfoque</h3>
+                    <p>Gestión clara y ágil de incidencias TI.</p>
+                </div>
+                <div class="info-item">
+                    <h3>Objetivo</h3>
+                    <p>Reducir tiempos de respuesta y mejorar el control operativo.</p>
+                </div>
+                <div class="info-item">
+                    <h3>Diseño</h3>
+                    <p>Interfaz administrativa limpia, moderna y orientada a productividad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-box">
+                <h2>¿Listo para mejorar sus tiempos de respuesta?</h2>
+                <p>
+                    Únase a las empresas que ya confían en nuestro sistema de gestión
+                    para transformar su soporte técnico.
+                </p>
+                <button class="btn btn-light" routerLink="/login">
+                    Empezar Ahora
+                </button>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-top">
+        <div class="footer-brand">
+            <div class="logo-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                </svg>
+            </div>
+            <span class="logo-text">IT Incident System</span>
+        </div>
+
+        <div class="footer-links">
+            <a href="#">Privacidad</a>
+            <a href="#">Términos</a>
+            <a href="#">Contacto</a>
+            <a href="#">Soporte</a>
+        </div>
+    </div>
+
+    <div class="container footer-bottom">
+        <p>© 2024 IT Incident Management System. Todos los derechos reservados.</p>
+    </div>
+</footer>

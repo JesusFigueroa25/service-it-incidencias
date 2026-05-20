@@ -1,0 +1,10 @@
+<div class="dialogo">
+    <mat-dialog-content>
+        <ng-container [ngSwitch]="option">
+            <app-technical-new *ngSwitchCase="'tecnicos'" (register)="confirmar()" [idTechnical]="id"></app-technical-new>
+            <app-category-new *ngSwitchCase="'categorias'" (register)="confirmar()" [idCategory]="id"></app-category-new>
+            <app-status-new *ngSwitchCase="'estados'" (register)="confirmar()" [idStatus]="id"></app-status-new>
+            <app-incidence-new *ngSwitchCase="'incidencias'" (register)="confirmar()" [idIncidence]="id"></app-incidence-new>
+        </ng-container>
+    </mat-dialog-content>
+</div>
